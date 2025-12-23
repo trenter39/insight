@@ -19,7 +19,7 @@
                     <ColumnDefinition/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="Course Grades" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Foreground="{StaticResource BrushWhite}"/>
+                <TextBlock Text="Course grades" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Foreground="{StaticResource BrushWhite}"/>
                 <TextBlock Text="{Binding CourseName}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource BrushWhite}" Grid.Column="1"/>
             </Grid>
         </Border>
@@ -47,7 +47,7 @@
             </DataGrid>
         </Border>
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="30, 0, 0, 40">
-            <Button Content="Your Grades" FontSize="16" Width="150" Height="50" Margin="0, 0, 15, 0" Click="OpenGradesPage_Click"/>
+            <Button Content="Your grades" FontSize="16" Width="150" Height="50" Margin="0, 0, 15, 0" Click="OpenGradesPage_Click"/>
         </StackPanel>
     </Grid>
 </UserControl>
