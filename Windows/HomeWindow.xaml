@@ -1,0 +1,72 @@
+﻿<Window x:Class="Insight.Windows.HomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Insight.Windows"
+        Background="{StaticResource BrushPrimaryDark}"
+        WindowStyle="None" AllowsTransparency="True"
+        ResizeMode="CanResize" Title="Insight - Home" Icon="/Assets/Icons/icon.png"
+        WindowStartupLocation="CenterScreen" MinWidth="720" MinHeight="512">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Background="{StaticResource BrushAccentDark}" Grid.Row="0" MouseDown="Grid_MouseDown">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Image Source="/Windows/logo.png"
+                RenderOptions.BitmapScalingMode="HighQuality"
+                Height="21"
+                HorizontalAlignment="Left"
+                Margin="27, 5, 0, 0"/>
+            <StackPanel Orientation="Horizontal" Grid.Column="1"
+                VerticalAlignment="Center" HorizontalAlignment="Right">
+                <Button x:Name="MinimizeWindow" Width="40" Height="40"
+                    Background="Transparent"
+                    BorderThickness="0" Cursor="Hand"
+                    Padding="0" HorizontalAlignment="Center"
+                    VerticalAlignment="Center" Click="MinimizeWindow_Click">
+                    <Path Data="M 0 2 L 18 2" Stroke="{StaticResource BrushWhite}" StrokeThickness="2"/>
+                </Button>
+                <Button x:Name="MaximizeRestoreWindow" Width="40" Height="40"
+                    Background="Transparent"
+                    BorderThickness="0" Cursor="Hand"
+                    Click="MaximizeRestoreWindow_Click">
+                    <Path x:Name="MaximizeIcon" Data="M 0 0 H 12 V 12 H 0 Z" Stroke="{StaticResource BrushWhite}" StrokeThickness="2"/>
+                </Button>
+                <Button x:Name="CloseWindow" Width="40" Height="40"
+                    Background="Transparent"
+                    BorderThickness="0" Cursor="Hand" Click="CloseWindow_Click">
+                    <Path Data="M 0 0 L 12 12 M 0 12 L 12 0" Stroke="{StaticResource BrushWhite}" StrokeThickness="2"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80" MinWidth="80" MaxWidth="80"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Background="{StaticResource BrushAccentDark}" Grid.Column="0">
+                <ListBox x:Name="NavMenu"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         ItemContainerStyle="{StaticResource NavItemStyle}"
+                         HorizontalContentAlignment="Stretch"
+                         ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                         SelectionChanged="NavMenu_SelectionChanged">
+                    <ListBoxItem Content="Home" Tag="Assets/Icons/Unfilled/home_unfilled.png|Assets/Icons/Filled/home_filled.png" PreviewMouseLeftButtonDown="NavItem_Click" />
+                    <ListBoxItem Content="Profile" Tag="Assets/Icons/Unfilled/profile_unfilled.png|Assets/Icons/Filled/profile_filled.png" PreviewMouseLeftButtonDown="NavItem_Click"/>
+                    <ListBoxItem Content="Courses" Tag="Assets/Icons/Unfilled/courses_unfilled.png|Assets/Icons/Filled/courses_filled.png" PreviewMouseLeftButtonDown="NavItem_Click"/>
+                    <ListBoxItem Content="Grades" Tag="Assets/Icons/Unfilled/grades_unfilled.png|Assets/Icons/Filled/grades_filled.png" PreviewMouseLeftButtonDown="NavItem_Click"/>
+                    <ListBoxItem Content="Attendance" Tag="Assets/Icons/Unfilled/attendance_unfilled.png|Assets/Icons/Filled/attendance_filled.png" PreviewMouseLeftButtonDown="NavItem_Click"/>
+                    <ListBoxItem Content="Schedule" Tag="Assets/Icons/Unfilled/schedule_unfilled.png|Assets/Icons/Filled/schedule_filled.png" PreviewMouseLeftButtonDown="NavItem_Click"/>
+                </ListBox>
+            </Border>
+            <ContentPresenter x:Name="MainContent" Grid.Column="1"/>
+        </Grid>
+    </Grid>
+</Window>

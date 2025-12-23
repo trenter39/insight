@@ -1,0 +1,60 @@
+﻿<Window x:Class="Insight.Windows.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        Title="Insight - Login" AllowsTransparency="True" WindowStyle="None"
+        Background="{StaticResource BrushPrimaryDark}" Icon="/Assets/Icons/icon.png"
+        MinWidth="720" MinHeight="512" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid Background="{StaticResource BrushAccentDark}" Height="45" VerticalAlignment="Top" MouseDown="Grid_MouseDown">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Image Source="/Windows/logo.png" RenderOptions.BitmapScalingMode="HighQuality" Height="21" HorizontalAlignment="Left" Margin="20, 0, 0, 0"/>
+            <StackPanel Orientation="Horizontal" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <Button x:Name="MinimizeWindow" Width="40" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Padding="0" HorizontalAlignment="Center" VerticalAlignment="Center" Click="MinimizeWindow_Click">
+                    <Path Data="M 0 2 L 18 2" Stroke="{StaticResource BrushWhite}" StrokeThickness="2"/>
+                </Button>
+                <Button x:Name="MaximizeRestoreWindow" Width="40" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="MaximizeRestoreWindow_Click">
+                    <Path x:Name="MaximizeIcon" Data="M 0 0 H 12 V 12 H 0 Z" Stroke="{StaticResource BrushWhite}" StrokeThickness="2"/>
+                </Button>
+                <Button x:Name="CloseWindow" Width="40" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="CloseWindow_Click">
+                    <Path Data="M 0 0 L 12 12 M 0 12 L 12 0" Stroke="{StaticResource BrushWhite}" StrokeThickness="2"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+        <Viewbox StretchDirection="DownOnly">
+            <Grid Width="1440" Height="1024">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="1" Width="650" Height="750" Background="{StaticResource BrushAccentDark}" CornerRadius="6" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="60" BorderBrush="{StaticResource BrushAccentLight}" BorderThickness="2">
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0, 0, 0, 45">
+                            <Image Source="/Windows/logo.png" RenderOptions.BitmapScalingMode="HighQuality" Height="38" HorizontalAlignment="Left" Margin="0, 0, 20, 0"/>
+                            <TextBlock Text="Insight" FontSize="36" Foreground="{StaticResource BrushWhite}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="Let's get you in!" Foreground="{StaticResource BrushWhite}" FontSize="36" TextAlignment="Center" Margin="0, 0, 0, 40"/>
+                        <TextBlock Text="Email or username" Foreground="{StaticResource BrushWhite}" FontSize="28" Margin="0, 0, 0, 16"/>
+                        <TextBox x:Name="UsernameBox" Style="{StaticResource UsernameTextBox}"/>
+                        <TextBlock Text="Password" Foreground="White" FontSize="28" Margin="0, 0, 0, 16"/>
+                        <PasswordBox x:Name="PasswordBox" Style="{StaticResource PasswordPasswordBox}"/>
+                        <Grid Margin="0, 10, 0, 0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Remember me" Foreground="{StaticResource BrushWhite}" FontSize="28"/>
+                            <CheckBox Grid.Column="1" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Button x:Name="LoginButton" Style="{StaticResource LoginButton}" Content="Log in" Margin="0, 15, 0, 0" Click="LoginButton_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</Window>

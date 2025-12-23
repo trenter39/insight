@@ -1,0 +1,96 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\Icons\Filled\attendance_filled.png" />
+    <None Remove="Assets\Icons\Filled\courses_filled.png" />
+    <None Remove="Assets\Icons\Filled\grades_filled.png" />
+    <None Remove="Assets\Icons\Filled\group_filled.png" />
+    <None Remove="Assets\Icons\Filled\home_filled.png" />
+    <None Remove="Assets\Icons\Filled\info_filled.png" />
+    <None Remove="Assets\Icons\Filled\profile_filled.png" />
+    <None Remove="Assets\Icons\Filled\schedule_filled.png" />
+    <None Remove="Assets\Icons\icon.png" />
+    <None Remove="Assets\Icons\Unfilled\courses_unfilled.png" />
+    <None Remove="Assets\Icons\Unfilled\grades_unfilled.png" />
+    <None Remove="Assets\Icons\Unfilled\group_unfilled.png" />
+    <None Remove="Assets\Icons\Unfilled\home_unfilled.png" />
+    <None Remove="Assets\Icons\Unfilled\info_unfilled.png" />
+    <None Remove="Assets\Icons\Unfilled\profile_unfilled.png" />
+    <None Remove="Assets\Icons\Unfilled\schedule_unfilled.png" />
+    <None Remove="Assets\logo.png" />
+    <None Remove="Windows\logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
+    <PackageReference Include="MySql.Data" Version="9.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Icons\Filled\attendance_filled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Filled\group_filled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Filled\info_filled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+	  <Resource Include="Assets\Icons\Unfilled\attendance_unfilled.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+    <Resource Include="Assets\Icons\Filled\courses_filled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Filled\grades_filled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Filled\home_filled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Filled\profile_filled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Filled\schedule_filled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Unfilled\courses_unfilled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Unfilled\grades_unfilled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Unfilled\group_unfilled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Unfilled\home_unfilled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Unfilled\info_unfilled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Unfilled\profile_unfilled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\Unfilled\schedule_unfilled.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\logo.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Windows\logo.png" />
+  </ItemGroup>
+
+
+</Project>
