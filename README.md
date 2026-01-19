@@ -22,8 +22,8 @@ mysql -u root -p insightdb < insightdb.sql
     providerName="MySql.Data.MySqlClient"/>
 ```
 
-4. Open the `.sln` file in Visual Studio, build the solution and pressing F5 to start.
+4. Open the `.sln` file in Visual Studio, build the solution and press F5 to start.
 
-5. Choose (from users table in MySQL) and enter credentials in the login form.
+5. Choose credentials from `users` table in MySQL and enter them into the login form.
 
 ![insight preview](https://github.com/trenter39/insight/blob/master/Previews/home_preview.png)
