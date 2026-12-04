@@ -2,6 +2,12 @@
 
 Insight is a WPF-based desktop application designed to automate the monitoring of the educational process. The project enables students to track their academic performance, attendance, and schedule through a modern and intuitive interface.
 
+## Prerequisites
+
+- OS: Windows 10 or Windows 11
+- Runtime: [.NET 11.0 SDK](https://dotnet.microsoft.com/download)
+- Database: MySQL 8.0+
+
 ## Setup Instructions
 
 1. Clone the repository:
@@ -10,20 +16,26 @@ git clone https://github.com/trenter39/insight.git
 cd insight
 ```
 
-2. Set up the database by running the schema file:
+2. Create the database in **MySQL**:
+```
+mysql -u root -p -e "CREATE DATABASE insightdb"
+```
+
+3. Import the schema and sample data:
 ```
 mysql -u root -p insightdb < insightdb.sql
 ```
 
-3. Configure connection to **MySQL** by editing `App.config` file in the root folder with your local MySQL credentials:
+4. Create `.env` file in the project root and add your **MySQL** connection string:
 ```
-<add name="DefaultConnection" 
-    connectionString="Server=localhost;Database=insightdb;Uid=YOUR_USER;Pwd=YOUR_PASSWORD;"
-    providerName="MySql.Data.MySqlClient"/>
+INSIGHT_DB_CONNECTION_STRING="Server=localhost;Database=insightdb;Uid=YOUR_USER;Pwd=YOUR_PASSWORD;"
 ```
 
-4. Open the `.sln` file in Visual Studio, build the solution and press F5 to start.
+5. Run the application:
+```
+dotnet run
+```
 
-5. Choose credentials from `users` table in MySQL and enter them into the login form.
+6. Query the `users` table in `insightdb` to pick a test account, then enter those credentials into the login screen
 
-![insight preview](https://github.com/trenter39/insight/blob/master/Previews/home_preview.png)
+![insight preview](./Previews/home_preview.png)

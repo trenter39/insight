@@ -5,7 +5,7 @@
         public string TopicName { get; set; }
         public int Score { get; set; }
         public int MaxScore { get; set; }
-        public System.DateTime DateReceived { get; set; }
+        public DateTime DateReceived { get; set; }
 
         public string ScoreDisplay => $"{Score} / {MaxScore}";
         public string DateDisplay => DateReceived == System.DateTime.MinValue ? "" : DateReceived.ToString("dd.MM.yyyy");

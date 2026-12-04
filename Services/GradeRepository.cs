@@ -5,10 +5,8 @@ using System.Text.RegularExpressions;
 
 namespace Insight.Services
 {
-    public class GradeRepository
+    public class GradeRepository : BaseRepository
     {
-        private string ConnectionString = "Server=localhost;Database=insightdb;Uid=root;Pwd=adminadmin;";
-
         private string GetSafeKey(string topicName)
         {
             return Regex.Replace(topicName, @"[.,\(\))\s&]", "_");

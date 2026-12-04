@@ -4,7 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:Insight.Pages"
-      xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+      xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
       mc:Ignorable="d" 
       d:DesignHeight="980" d:DesignWidth="1340">
     <Grid>
@@ -25,40 +25,12 @@
                 <StackPanel Margin="0, 0, 40, 20" Width="540">
                     <TextBlock Text="Performance Analytics" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrushWhite}"/>
                     <Border Margin="0, 15, 0, 0" Background="{StaticResource BrushAccentDark}" Padding="0, 16, 0, 0" CornerRadius="6">
-                        <lvc:CartesianChart  Series="{Binding PerformanceSeries}" Hoverable="True" Height="340" Width="560">
-                            <lvc:CartesianChart.AxisX>
-                                <lvc:Axis Labels="{Binding CourseLabels}" Foreground="{StaticResource BrushAccentDark}" FontSize="16" Margin="-15, 0">
-                                    <lvc:Axis.Separator>
-                                        <lvc:Separator StrokeThickness="0" Step="1"/>
-                                    </lvc:Axis.Separator>
-                                </lvc:Axis>
-                            </lvc:CartesianChart.AxisX>
-                            <lvc:CartesianChart.AxisY>
-                                <lvc:Axis MinValue="0" MaxValue="100" Foreground="{StaticResource BrushWhite}" FontSize="16" FontWeight="Bold">
-                                    <lvc:Axis.Separator>
-                                        <lvc:Separator Step="25" Stroke="#20FFFFFF" StrokeThickness="2"/>
-                                    </lvc:Axis.Separator>
-                                </lvc:Axis>
-                            </lvc:CartesianChart.AxisY>
-                            <lvc:CartesianChart.Resources>
-                                <Style TargetType="lvc:ColumnSeries">
-                                    <Setter Property="Fill">
-                                        <Setter.Value>
-                                            <LinearGradientBrush StartPoint="0, 0" EndPoint="0, 1">
-                                                <GradientStop Color="#FFFFFF" Offset="0"/>
-                                                <GradientStop Color="#FFFFFF" Offset="1"/>
-                                            </LinearGradientBrush>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Setter Property="Stroke" Value="Transparent"/>
-                                    <Setter Property="ColumnPadding" Value="10"/>
-                                    <Setter Property="Width" Value="40"/>
-                                </Style>
-                            </lvc:CartesianChart.Resources>
-                            <lvc:CartesianChart.DataTooltip>
-                                <lvc:DefaultTooltip Background="#180520" Foreground="{StaticResource BrushWhite}" Opacity="1"/>
-                            </lvc:CartesianChart.DataTooltip>
-                        </lvc:CartesianChart>
+                        <lvc:CartesianChart Background="{StaticResource BrushAccentDark}"
+                                            Series="{Binding PerformanceSeries}"
+                                            XAxes="{Binding PerformanceXAxis}"
+                                            YAxes="{Binding PerformanceYAxis}"
+                                            DrawMargin="{Binding PerformanceDrawMargin}"
+                                            Height="340"/>
                     </Border>
                 </StackPanel>
                 <StackPanel Width="540" Margin="0, 0, 0, 20">

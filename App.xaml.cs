@@ -1,7 +1,6 @@
 ﻿using Insight.Windows;
-using System.Configuration;
-using System.Data;
 using System.Globalization;
+using System.IO;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media.Imaging;
@@ -10,13 +9,29 @@ namespace Insight
 {
     public partial class App : Application
     {
-        //protected override void OnStartup(StartupEventArgs e)
-        //{
-        //    base.OnStartup(e);
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            const string connectionStringVariable = "INSIGHT_DB_CONNECTION_STRING";
+            var environmentFilePath = Path.Combine(Environment.CurrentDirectory, ".env");
 
-        //    HomeWindow homeWindow = new HomeWindow(1);
-        //    homeWindow.Show();
-        //}
+            if (File.Exists(environmentFilePath))
+            {
+                DotNetEnv.Env.NoClobber().Load(environmentFilePath);
+            }
+
+            if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(connectionStringVariable)))
+            {
+                MessageBox.Show(
+                    $"Create a .env file from .env.example and set {connectionStringVariable}, or set it in the process environment.",
+                    "Database configuration required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                Shutdown(-1);
+                return;
+            }
+
+            base.OnStartup(e);
+        }
     }
 
     public class IconDefaultConverter : IValueConverter

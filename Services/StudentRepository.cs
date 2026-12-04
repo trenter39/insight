@@ -4,9 +4,8 @@ using System.Diagnostics;
 
 namespace Insight.Services
 {
-    public class StudentRepository
+    public class StudentRepository : BaseRepository
     {
-        private string ConnectionString = "Server=localhost;Database=insightdb;Uid=root;Pwd=adminadmin;";
         public StudentModel GetStudentInfo(int studentId)
         {
             StudentModel student = null;

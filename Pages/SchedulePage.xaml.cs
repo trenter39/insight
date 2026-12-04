@@ -10,8 +10,8 @@ namespace Insight.Pages
     {
         private readonly ScheduleRepository _repository;
         private int _currentStudentId;
-        private readonly DateTime _week1Start = new DateTime(2025, 08, 04);
-        private readonly DateTime _week2Start = new DateTime(2025, 08, 11);
+        private readonly DateTime _week1Start = new DateTime(2026, 08, 04);
+        private readonly DateTime _week2Start = new DateTime(2026, 08, 11);
         public SchedulePage(int currentStudentId)
         {
             InitializeComponent();

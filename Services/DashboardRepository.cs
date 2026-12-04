@@ -1,16 +1,15 @@
 ﻿using Insight.Models;
 using MySql.Data.MySqlClient;
 using System.Diagnostics;
-using LiveCharts;
-using LiveCharts.Wpf;
-using System.Windows.Media;
+using LiveChartsCore;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
+using SkiaSharp;
 
 namespace Insight.Services
 {
-    public class DashboardRepository
+    public class DashboardRepository : BaseRepository
     {
-        private string ConnectionString = "Server=localhost;Database=insightdb;Uid=root;Pwd=adminadmin;";
-
         public DashboardViewModel GetDashboardData(int studentId)
         {
             var model = new DashboardViewModel();
@@ -54,17 +53,18 @@ namespace Insight.Services
                         if (res != DBNull.Value && res != null) model.AttendancePercentage = Convert.ToInt32(res);
                     }
 
-                    var columnSeries = new ColumnSeries
+                    var performanceValues = new List<double>();
+                    var columnSeries = new ColumnSeries<double>
                     {
-                        Title = "Grade:",
-                        Values = new ChartValues<double>(),
-                        DataLabels = true,
-                        FontSize = 14,
-                        LabelPoint = point => $"{point.Y}",
-                        Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")),
-                        Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#622C63")),
-                        StrokeThickness = 0,
-                        MaxColumnWidth = 80
+                        Name = "Grade:",
+                        Values = performanceValues,
+                        DataLabelsPaint = new SolidColorPaint(SKColors.White),
+                        DataLabelsSize = 14,
+                        DataLabelsFormatter = point => $"{point.Coordinate.PrimaryValue}",
+                        Fill = new SolidColorPaint(new SKColor(98, 44, 99)),
+                        Stroke = null,
+                        MaxBarWidth = 80,
+                        Padding = 10
                     };
                     string sqlChart = @"
                         select c.name, sum(g.grade) as got, sum(g.max_grade) as max
@@ -95,13 +95,13 @@ namespace Insight.Services
                                 }
                                 int pct = max > 0 ? (int)(got / max * 100) : 0;
 
-                                columnSeries.Values.Add((double)pct);
+                                performanceValues.Add(pct);
                                 model.CourseLabels.Add(courseName);
                             }
                         }
                     }
 
-                    model.PerformanceSeries.Add(columnSeries);
+                    model.PerformanceSeries = new ISeries[] { columnSeries };
 
                     string sqlActivity = @"
                         select g.topic_name, g.grade, g.max_grade, g.date_received, c.name as course_name

@@ -9,10 +9,8 @@ namespace Insight.Services
         public int? StudentId { get; set; }
         public bool IsSuccess { get; set; }
     }
-    public class AuthRepository
+    public class AuthRepository : BaseRepository
     {
-        private string ConnectionString = "Server=localhost;Database=insightdb;Uid=root;Pwd=adminadmin;";
-
         public UserAuthResult Authenticate(string username, string password)
         {
             var result = new UserAuthResult { IsSuccess = false };

@@ -4,10 +4,8 @@ using System.Diagnostics;
 
 namespace Insight.Services
 {
-    public class CourseRepository
+    public class CourseRepository : BaseRepository
     {
-        private string ConnectionString = "Server=localhost;Database=insightdb;Uid=root;Pwd=adminadmin;";
-
         public List<CourseModel> GetStudentCourses(int studentId)
         {
             var list = new List<CourseModel>();

@@ -4,10 +4,8 @@ using System.Diagnostics;
 
 namespace Insight.Services
 {
-    class ScheduleRepository
+    class ScheduleRepository : BaseRepository
     {
-        private string ConnectionString = "Server=localhost;Database=insightdb;Uid=root;Pwd=adminadmin;";
-
         public List<ScheduleItemModel> GetScheduleForWeek(DateTime startDate, DateTime endDate)
         {
             var list = new List<ScheduleItemModel>();
