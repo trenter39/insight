@@ -26,7 +26,6 @@
 
         <!-- Window Default: Font Family with Background & Foreground -->
         <Style TargetType="Window">
-            <Setter Property="FontFamily" Value="pack://application:,,,/fonts/#Sarabun"/>
             <Setter Property="Background" Value="{StaticResource BrushPrimaryDark}"/>
             <Setter Property="Foreground" Value="{StaticResource BrushWhite}"/>
         </Style>
